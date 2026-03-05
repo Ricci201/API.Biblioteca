@@ -37,6 +37,58 @@ namespace API.Biblioteca.Migrations
                     b.ToTable("Generos");
                 });
 
+            modelBuilder.Entity("API.Biblioteca.Models.Livro", b =>
+                {
+                    b.Property<Guid>("LivroId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AnoPublicacao")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Autor")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Edicao")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Editora")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UrlCapa")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("LivroId");
+
+                    b.ToTable("Livro");
+                });
+
+            modelBuilder.Entity("GeneroLivro", b =>
+                {
+                    b.Property<Guid>("GenerosGeneroId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("GenerosLivroId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("GenerosGeneroId", "GenerosLivroId");
+
+                    b.HasIndex("GenerosLivroId");
+
+                    b.ToTable("GeneroLivro");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -233,6 +285,21 @@ namespace API.Biblioteca.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("GeneroLivro", b =>
+                {
+                    b.HasOne("API.Biblioteca.Models.Genero", null)
+                        .WithMany()
+                        .HasForeignKey("GenerosGeneroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Biblioteca.Models.Livro", null)
+                        .WithMany()
+                        .HasForeignKey("GenerosLivroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

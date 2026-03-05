@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using API.Biblioteca.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Biblioteca.Data
@@ -12,6 +13,8 @@ namespace API.Biblioteca.Data
         }
 
         // DbSet para a entidade Genero, permitindo operações de CRUD no banco de dados para essa entidade
-        public DbSet<Models.Genero>? Generos { get; set; }
+        public DbSet<Genero> Generos { get; set; }
+        public DbSet<Livro> Livros { get; set; }
+        public DbSet<LivroGenero> LivrosGeneros { get; set; }
     }
 }
