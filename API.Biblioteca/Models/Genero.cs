@@ -8,5 +8,8 @@ namespace API.Biblioteca.Models
 
         [Required]
         public string? Nome { get; set; }
+
+        // Propriedade de navegação para a relação N:M com Genero
+        public ICollection<Livro>? Generos { get; set; }
     }
 }

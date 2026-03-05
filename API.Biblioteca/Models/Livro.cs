@@ -23,5 +23,8 @@ namespace API.Biblioteca.Models
 
         [Required]
         public string? Edicao { get; set; }
+
+        // Propriedade de navegação para a relação N:M com Genero
+        public ICollection<Genero>? Generos { get; set; }
     }
 }
